@@ -87,10 +87,6 @@ with st.sidebar:
     tmpl_upload = st.file_uploader("Tableau_type_SEIRICH_Complet.xlsx", type=["xlsx"])
     if tmpl_upload:
         st.session_state.template_bytes = tmpl_upload.read()
-        dest = "/mnt/user-data/uploads/Tableau_type_SEIRICH_Complet.xlsx"
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        with open(dest, "wb") as f:
-            f.write(st.session_state.template_bytes)
         st.success("✓ Template chargé")
     st.markdown("---")
     st.markdown("<span style='font-size:11px;color:#37474f'>Projet 8 · UniLaSalle Beauvais<br>QHSE/RSE · 2025<br>Sigma-Aldrich, ThermoFisher, VWR,<br>Merck, Alfa Aesar, BASF, Dow…</span>", unsafe_allow_html=True)
